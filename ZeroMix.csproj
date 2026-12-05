@@ -10,7 +10,7 @@
     <ApplicationIcon>Assets\Icons\zeromix.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-   <Version>7.7.0</Version>
+   <Version>7.8.0</Version>
     
     <!-- Optimasi Ukuran & Portabilitas (Self-Contained & Kompresi) -->
     <PublishSingleFile>false</PublishSingleFile>

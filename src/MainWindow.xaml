@@ -14,13 +14,12 @@
     xmlns:wallpapers="clr-namespace:ZeroMix.Wallpapers"
     xmlns:weather="clr-namespace:ZeroMix.Plugins.Weather"
     xmlns:welcome="clr-namespace:ZeroMix.Plugins.Welcome"
-    xmlns:zc="clr-namespace:ZeroMix.Features.ZeroConnect.UI"
     Title="ZeroMix"
     Width="1000"
     Height="650"
-    MinWidth="1000"
-    MinHeight="650"
-    Background="#FF141922"
+    MinWidth="900"
+    MinHeight="600"
+    Background="#FF0B0F19"
     Closing="Window_Closing"
     ExtendsContentIntoTitleBar="True"
     Icon="../Assets/Icons/zeromix.ico"
@@ -32,35 +31,31 @@
     WindowBackdropType="Mica"
     WindowCornerPreference="Round"
     WindowStartupLocation="CenterScreen"
+    FontFamily="{StaticResource AuroraFontFamily}"
     mc:Ignorable="d">
 
-    <!-- Fix C (Bagian 7): fallback gelap (#141922) bukan putih/transparan supaya frame
-         sebelum Mica ter-attach tidak menyilaukan. Mica menutup brush ini begitu aktif. -->
+    <!-- Solid fallback keeps the first frame readable if Mica is unavailable. -->
 
     <Window.Resources>
         <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="../Tools/Plugins/Styles.xaml" />
-            </ResourceDictionary.MergedDictionaries>
-
             <!--  Global ComboBox  -->
             <Style TargetType="ComboBox">
-                <Setter Property="Background" Value="#141922" />
+                <Setter Property="Background" Value="{StaticResource DeepNavyBrush}" />
                 <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
                 <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
                 <Setter Property="Padding" Value="10,6" />
                 <Setter Property="FontSize" Value="12" />
                 <Style.Resources>
-                    <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#141922" />
-                    <SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="#F0F2F5" />
+                    <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="{StaticResource DeepNavyColor}" />
+                    <SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="{StaticResource TextPrimaryColor}" />
                     <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="{StaticResource NeonBlueColor}" />
                     <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="Black" />
                 </Style.Resources>
             </Style>
 
             <Style TargetType="ComboBoxItem">
-                <Setter Property="Background" Value="#141922" />
+                <Setter Property="Background" Value="{StaticResource DeepNavyBrush}" />
                 <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
                 <Setter Property="Padding" Value="10,6" />
                 <Setter Property="BorderThickness" Value="0" />
@@ -79,7 +74,7 @@
             <!--  Premium Navigation Button Style  -->
             <Style x:Key="NavButtonStyle" TargetType="Button">
                 <Setter Property="Background" Value="Transparent" />
-                <Setter Property="Foreground" Value="#B0B0B0" />
+                <Setter Property="Foreground" Value="{StaticResource SubTextBrush}" />
                 <Setter Property="FontSize" Value="14" />
                 <Setter Property="Height" Value="45" />
                 <Setter Property="Cursor" Value="Hand" />
@@ -92,7 +87,7 @@
                                 <Border
                                     x:Name="border"
                                     Margin="10,2,10,2"
-                                    Background="Transparent"
+                                    Background="{TemplateBinding Background}"
                                     CornerRadius="8">
                                     <ContentPresenter Margin="15,0,0,0" VerticalAlignment="Center" />
                                 </Border>
@@ -112,6 +107,19 @@
                                     <Setter TargetName="border" Property="Background" Value="#1AFFFFFF" />
                                     <Setter Property="Foreground" Value="White" />
                                 </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                                    <Setter TargetName="indicator" Property="Visibility" Value="Visible" />
+                                    <Setter Property="Foreground" Value="{StaticResource AuroraCyanBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.5" />
+                                </Trigger>
+                                <DataTrigger Binding="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}" Value="{StaticResource NavSelectedBrush}">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource NavSelectedBrush}" />
+                                    <Setter TargetName="indicator" Property="Visibility" Value="Visible" />
+                                    <Setter Property="Foreground" Value="{StaticResource AuroraCyanBrush}" />
+                                </DataTrigger>
                                 <DataTrigger Binding="{Binding IsPressed, RelativeSource={RelativeSource Self}}" Value="True">
                                     <Setter TargetName="indicator" Property="Visibility" Value="Visible" />
                                     <Setter TargetName="border" Property="Background" Value="#12FFFFFF" />
@@ -128,8 +136,8 @@
                 <Setter Property="Padding" Value="16" />
                 <Setter Property="CornerRadius" Value="12" />
                 <Setter Property="Cursor" Value="Hand" />
-                <Setter Property="Background" Value="#111620" />
-                <Setter Property="BorderBrush" Value="#1A2030" />
+                <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
                 <Style.Triggers>
                     <EventTrigger RoutedEvent="MouseEnter">
@@ -137,7 +145,7 @@
                             <Storyboard>
                                 <ColorAnimation
                                     Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                    To="#1C2636"
+                                    To="#243248"
                                     Duration="0:0:0.12" />
                             </Storyboard>
                         </BeginStoryboard>
@@ -151,22 +159,22 @@
             <!--  Hover Card Style (Recorder history items)  -->
             <Style x:Key="HoverCard" TargetType="Border">
                 <Setter Property="CornerRadius" Value="12" />
-                <Setter Property="Background" Value="#141922" />
-                <Setter Property="BorderBrush" Value="#1A2030" />
+                <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
                 <Style.Triggers>
                     <Trigger Property="IsMouseOver" Value="True">
-                        <Setter Property="Background" Value="#1A2333" />
-                        <Setter Property="BorderBrush" Value="#2A3A52" />
+                        <Setter Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
                     </Trigger>
                 </Style.Triggers>
             </Style>
 
             <!--  Quick Action Card Style  -->
             <Style x:Key="QuickActionButton" TargetType="Button">
-                <Setter Property="Background" Value="#0D1117" />
-                <Setter Property="Foreground" Value="#FFFFFF" />
-                <Setter Property="BorderBrush" Value="#1E2A3A" />
+                <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
                 <Setter Property="Padding" Value="16" />
                 <Setter Property="Cursor" Value="Hand" />
@@ -185,11 +193,17 @@
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="border" Property="BorderBrush" Value="#00BFA5" />
-                                    <Setter TargetName="border" Property="Background" Value="#111820" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AuroraCyanBrush}" />
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
                                 </Trigger>
                                 <Trigger Property="IsPressed" Value="True">
-                                    <Setter TargetName="border" Property="Background" Value="#0A0E1A" />
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource DeepNavyBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AuroraCyanBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="border" Property="Opacity" Value="0.5" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -261,7 +275,7 @@
     <!--  Main Container with rounded corners  -->
     <Border
         x:Name="RootBorder"
-        Background="#0A0E1A"
+        Background="{StaticResource DeepNavyBrush}"
         BorderThickness="0"
         ClipToBounds="True"
         Style="{StaticResource MainBorderStyle}">
@@ -337,8 +351,8 @@
                         x:Name="SidebarPane"
                         Grid.Column="0"
                         Width="220"
-                        Background="#080C16"
-                        BorderBrush="#1E2A3A"
+                        Background="{StaticResource SurfaceElevatedBrush}"
+                        BorderBrush="{StaticResource BorderBrush}"
                         BorderThickness="0,0,1,0">
                         <Grid>
                             <Grid.RowDefinitions>
@@ -454,26 +468,6 @@
                                     </StackPanel>
                                 </Button>
                                 
-                                <Button
-                                    x:Name="ZeroConnectButton"
-                                    Visibility="Collapsed"
-                                    Click="ZeroConnectButton_Click"
-                                    Style="{StaticResource NavButtonStyle}">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock
-                                            x:Name="IconZeroConnect"
-                                            Margin="0,0,15,0"
-                                            VerticalAlignment="Center"
-                                            FontSize="16"
-                                            Text="&#xE77B;" />
-                                        <TextBlock
-                                            x:Name="NavTextZeroConnect"
-                                            VerticalAlignment="Center"
-                                            Text="ZeroConnect" />
-                                    </StackPanel>
-                                </Button>
-                            
-
                                 <Border
                                     Height="1"
                                     Margin="20,15"
@@ -506,27 +500,7 @@
                                                 HorizontalAlignment="Right"
                                                 VerticalAlignment="Top"
                                                 Fill="#FF4D4D"
-                                                Visibility="Collapsed">
-                                                <Ellipse.Style>
-                                                    <Style TargetType="Ellipse">
-                                                        <Style.Triggers>
-                                                            <Trigger Property="Visibility" Value="Visible">
-                                                                <Trigger.EnterActions>
-                                                                    <BeginStoryboard>
-                                                                        <Storyboard AutoReverse="True" RepeatBehavior="Forever">
-                                                                            <DoubleAnimation
-                                                                                Storyboard.TargetProperty="Opacity"
-                                                                                From="1"
-                                                                                To="0.3"
-                                                                                Duration="0:0:1" />
-                                                                        </Storyboard>
-                                                                    </BeginStoryboard>
-                                                                </Trigger.EnterActions>
-                                                            </Trigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Ellipse.Style>
-                                            </Ellipse>
+                                                Visibility="Collapsed" />
                                         </Grid>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock
@@ -612,7 +586,7 @@
                                     Margin="0,0,0,14"
                                     FontSize="11"
                                     FontWeight="Bold"
-                                    Foreground="#8892A4"
+                                    Foreground="{StaticResource SubTextBrush}"
                                     Text="QUICK OPERATIONS" />
 
                                 <Grid Margin="0,0,0,32">
@@ -638,13 +612,13 @@
                                                 Margin="0,0,0,10"
                                                 HorizontalAlignment="Center"
                                                 FontSize="28"
-                                                Foreground="#00BFA5"
+                                                Foreground="{StaticResource AuroraCyanBrush}"
                                                 Symbol="HeartPulse24" />
                                             <TextBlock
                                                 HorizontalAlignment="Center"
                                                 FontSize="14"
                                                 FontWeight="SemiBold"
-                                                Foreground="#FFFFFF"
+                                                Foreground="{StaticResource TextBrush}"
                                                 Text="System Health" />
                                         </StackPanel>
                                     </Button>
@@ -661,13 +635,13 @@
                                                 Margin="0,0,0,10"
                                                 HorizontalAlignment="Center"
                                                 FontSize="28"
-                                                Foreground="#00BFA5"
+                                                Foreground="{StaticResource AuroraCyanBrush}"
                                                 Symbol="Clock32" />
                                             <TextBlock
                                                 HorizontalAlignment="Center"
                                                 FontSize="14"
                                                 FontWeight="SemiBold"
-                                                Foreground="#FFFFFF"
+                                                Foreground="{StaticResource TextBrush}"
                                                 Text="Neural Clock" />
                                         </StackPanel>
                                     </Button>
@@ -684,13 +658,13 @@
                                                 Margin="0,0,0,10"
                                                 HorizontalAlignment="Center"
                                                 FontSize="28"
-                                                Foreground="#00BFA5"
+                                                Foreground="{StaticResource AuroraCyanBrush}"
                                                 Symbol="AppsListDetail20" />
                                             <TextBlock
                                                 HorizontalAlignment="Center"
                                                 FontSize="14"
                                                 FontWeight="SemiBold"
-                                                Foreground="#FFFFFF"
+                                                Foreground="{StaticResource TextBrush}"
                                                 Text="Ghost Taskbar" />
                                         </StackPanel>
                                     </Button>
@@ -714,7 +688,7 @@
                                                 HorizontalAlignment="Center"
                                                 FontSize="14"
                                                 FontWeight="SemiBold"
-                                                Foreground="#FFFFFF"
+                                                Foreground="{StaticResource TextBrush}"
                                                 Text="ZeroRecord" />
                                         </StackPanel>
                                     </Button>
@@ -731,13 +705,13 @@
                                                 Margin="0,0,0,10"
                                                 HorizontalAlignment="Center"
                                                 FontSize="28"
-                                                Foreground="#00BFA5"
+                                                Foreground="{StaticResource AuroraCyanBrush}"
                                                 Symbol="Sleep24" />
                                             <TextBlock
                                                 HorizontalAlignment="Center"
                                                 FontSize="14"
                                                 FontWeight="SemiBold"
-                                                Foreground="#FFFFFF"
+                                                Foreground="{StaticResource TextBrush}"
                                                 Text="Sleep Mode" />
                                         </StackPanel>
                                     </Button>
@@ -754,13 +728,13 @@
                                                 Margin="0,0,0,10"
                                                 HorizontalAlignment="Center"
                                                 FontSize="28"
-                                                Foreground="#00BFA5"
+                                                Foreground="{StaticResource AuroraCyanBrush}"
                                                 Symbol="ArrowDownload24" />
                                             <TextBlock
                                                 HorizontalAlignment="Center"
                                                 FontSize="14"
                                                 FontWeight="SemiBold"
-                                                Foreground="#FFFFFF"
+                                                Foreground="{StaticResource TextBrush}"
                                                 Text="56Editor" />
                                         </StackPanel>
                                     </Button>
@@ -805,7 +779,7 @@
                                                 Grid.Column="0"
                                                 Margin="0,0,6,0"
                                                 Padding="16"
-                                                Background="#111620"
+                                                Background="{StaticResource SurfaceBrush}"
                                                 CornerRadius="12">
                                                 <StackPanel>
                                                     <TextBlock
@@ -824,7 +798,7 @@
                                                     <ProgressBar
                                                         x:Name="CpuProgressBar"
                                                         Height="5"
-                                                        Background="#1A2030"
+                                                        Background="{StaticResource BorderSubtleBrush}"
                                                         BorderThickness="0"
                                                         Foreground="{StaticResource NeonBlueBrush}"
                                                         Maximum="100" />
@@ -836,7 +810,7 @@
                                                 Grid.Column="1"
                                                 Margin="3,0"
                                                 Padding="16"
-                                                Background="#111620"
+                                                Background="{StaticResource SurfaceBrush}"
                                                 CornerRadius="12">
                                                 <StackPanel>
                                                     <TextBlock
@@ -855,7 +829,7 @@
                                                     <ProgressBar
                                                         x:Name="RamProgressBar"
                                                         Height="5"
-                                                        Background="#1A2030"
+                                                        Background="{StaticResource BorderSubtleBrush}"
                                                         BorderThickness="0"
                                                         Foreground="{StaticResource NeonBlueBrush}"
                                                         Maximum="100" />
@@ -867,7 +841,7 @@
                                                 Grid.Column="2"
                                                 Margin="6,0,0,0"
                                                 Padding="16"
-                                                Background="#111620"
+                                                Background="{StaticResource SurfaceBrush}"
                                                 CornerRadius="12">
                                                 <StackPanel>
                                                     <TextBlock
@@ -886,7 +860,7 @@
                                                     <ProgressBar
                                                         x:Name="DiskProgressBar"
                                                         Height="5"
-                                                        Background="#1A2030"
+                                                        Background="{StaticResource BorderSubtleBrush}"
                                                         BorderThickness="0"
                                                         Foreground="{StaticResource NeonBlueBrush}"
                                                         Maximum="100" />
@@ -910,7 +884,7 @@
                                                     Text="SYSTEM INFO" />
                                                 <Border
                                                     Padding="14"
-                                                    Background="#111620"
+                                                    Background="{StaticResource SurfaceBrush}"
                                                     CornerRadius="12">
                                                     <StackPanel>
                                                         <TextBlock
@@ -969,7 +943,7 @@
                                                 <ListBox
                                                     x:Name="ProcessList"
                                                     Height="90"
-                                                    Background="#0D1117"
+                                                    Background="{StaticResource SurfaceElevatedBrush}"
                                                     BorderThickness="0"
                                                     FontSize="11"
                                                     Foreground="{StaticResource SubTextBrush}">
@@ -1048,8 +1022,8 @@
                                 <Border
                                     Margin="0,0,0,24"
                                     Padding="20"
-                                    Background="#111620"
-                                    BorderBrush="#1A2030"
+                                    Background="{StaticResource SurfaceBrush}"
+                                    BorderBrush="{StaticResource BorderSubtleBrush}"
                                     BorderThickness="1"
                                     CornerRadius="12">
                                     <Grid>
@@ -1103,7 +1077,7 @@
                                             VerticalAlignment="Top"
                                             FontSize="10"
                                             FontWeight="Bold"
-                                            Foreground="#00D68F"
+                                            Foreground="{StaticResource SuccessBrush}"
                                             Text="AI READY" />
                                     </Grid>
                                 </Border>
@@ -1114,14 +1088,14 @@
                                     <Border
                                         Width="180"
                                         Margin="0,0,12,12"
-                                        Background="#111620"
-                                        BorderBrush="#1A2030"
+                                        Background="{StaticResource SurfaceBrush}"
+                                        BorderBrush="{StaticResource BorderSubtleBrush}"
                                         BorderThickness="1"
                                         CornerRadius="14">
                                         <StackPanel>
                                             <Border
                                                 Height="150"
-                                                Background="#141922"
+                                                Background="{StaticResource DeepNavyBrush}"
                                                 ClipToBounds="True"
                                                 CornerRadius="14,14,0,0">
                                                 <Image
@@ -1154,14 +1128,14 @@
                                     <Border
                                         Width="180"
                                         Margin="0,0,12,12"
-                                        Background="#111620"
-                                        BorderBrush="#1A2030"
+                                        Background="{StaticResource SurfaceBrush}"
+                                        BorderBrush="{StaticResource BorderSubtleBrush}"
                                         BorderThickness="1"
                                         CornerRadius="14">
                                         <StackPanel>
                                             <Border
                                                 Height="150"
-                                                Background="#141922"
+                                                Background="{StaticResource DeepNavyBrush}"
                                                 ClipToBounds="True"
                                                 CornerRadius="14,14,0,0">
                                                 <Image
@@ -1194,14 +1168,14 @@
                                     <Border
                                         Width="180"
                                         Margin="0,0,12,12"
-                                        Background="#111620"
-                                        BorderBrush="#1A2030"
+                                        Background="{StaticResource SurfaceBrush}"
+                                        BorderBrush="{StaticResource BorderSubtleBrush}"
                                         BorderThickness="1"
                                         CornerRadius="14">
                                         <StackPanel>
                                             <Border
                                                 Height="150"
-                                                Background="#141922"
+                                                Background="{StaticResource DeepNavyBrush}"
                                                 ClipToBounds="True"
                                                 CornerRadius="14,14,0,0">
                                                 <Image
@@ -1234,14 +1208,14 @@
                                     <Border
                                         Width="180"
                                         Margin="0,0,12,12"
-                                        Background="#111620"
-                                        BorderBrush="#1A2030"
+                                        Background="{StaticResource SurfaceBrush}"
+                                        BorderBrush="{StaticResource BorderSubtleBrush}"
                                         BorderThickness="1"
                                         CornerRadius="14">
                                         <StackPanel>
                                             <Border
                                                 Height="150"
-                                                Background="#141922"
+                                                Background="{StaticResource DeepNavyBrush}"
                                                 ClipToBounds="True"
                                                 CornerRadius="14,14,0,0">
                                                 <Image
@@ -1275,8 +1249,8 @@
                                 <Border
                                     Margin="0,20,0,0"
                                     Padding="16"
-                                    Background="#111620"
-                                    BorderBrush="#1A2030"
+                                    Background="{StaticResource SurfaceBrush}"
+                                    BorderBrush="{StaticResource BorderSubtleBrush}"
                                     BorderThickness="1"
                                     CornerRadius="12">
                                     <StackPanel>
@@ -1342,8 +1316,8 @@
                                         <Border
                                             Margin="0,24,0,24"
                                             Padding="16"
-                                            Background="#111620"
-                                            BorderBrush="#1A2030"
+                                            Background="{StaticResource SurfaceBrush}"
+                                            BorderBrush="{StaticResource BorderSubtleBrush}"
                                             BorderThickness="1"
                                             CornerRadius="10">
                                             <Grid>
@@ -1366,13 +1340,13 @@
                                                             x:Name="UpdateBadge"
                                                             Margin="12,0,0,0"
                                                             Padding="8,3"
-                                                            Background="#1C4532"
+                                                            Background="{StaticResource AccentDimBrush}"
                                                             CornerRadius="4"
                                                             Visibility="Collapsed">
                                                             <TextBlock
                                                                 FontSize="10"
                                                                 FontWeight="Bold"
-                                                                Foreground="#68D391"
+                                                                Foreground="{StaticResource SuccessBrush}"
                                                                 Text="UPDATE AVAILABLE" />
                                                         </Border>
                                                     </StackPanel>
@@ -1392,8 +1366,8 @@
                                         <Border
                                             Margin="0,0,0,24"
                                             Padding="16"
-                                            Background="#0D1117"
-                                            BorderBrush="#1A2030"
+                                            Background="{StaticResource SurfaceElevatedBrush}"
+                                            BorderBrush="{StaticResource BorderSubtleBrush}"
                                             BorderThickness="1"
                                             CornerRadius="10">
                                             <Grid>
@@ -1430,8 +1404,8 @@
                                         <Border
                                             Margin="0,0,0,24"
                                             Padding="20"
-                                            Background="#1A1225"
-                                            BorderBrush="#2D1B3D"
+                                            Background="{StaticResource SurfaceElevatedBrush}"
+                                            BorderBrush="{StaticResource BorderSubtleBrush}"
                                             BorderThickness="1"
                                             CornerRadius="12">
                                             <StackPanel>
@@ -1554,7 +1528,7 @@
                                         <Border
                                             Margin="0,8,0,0"
                                             Padding="14"
-                                            Background="#141922"
+                                            Background="{StaticResource DeepNavyBrush}"
                                             CornerRadius="10">
                                             <TextBlock
                                                 HorizontalAlignment="Center"
@@ -1729,7 +1703,7 @@
                                         x:Name="GameDetectBadge"
                                         Padding="10,4"
                                         HorizontalAlignment="Right"
-                                        Background="#1A2030"
+                                        Background="{StaticResource SurfaceElevatedBrush}"
                                         BorderBrush="{StaticResource NeonBlueBrush}"
                                         BorderThickness="1"
                                         CornerRadius="8"
@@ -1739,7 +1713,7 @@
                                                 Width="8"
                                                 Height="8"
                                                 Margin="0,0,8,0"
-                                                Fill="#00FF9D">
+                                                Fill="{StaticResource SuccessBrush}">
                                                 <Ellipse.Style>
                                                     <Style TargetType="Ellipse">
                                                         <Style.Triggers>
@@ -1764,7 +1738,7 @@
                                                 x:Name="GameDetectText"
                                                 FontSize="10"
                                                 FontWeight="Bold"
-                                                Foreground="#00FF9D"
+                                                Foreground="{StaticResource SuccessBrush}"
                                                 Text="GAME DETECTED: Genshin Impact" />
                                         </StackPanel>
                                     </Border>
@@ -1854,7 +1828,7 @@
                                         <Grid>
                                             <Canvas
                                                 x:Name="CanvasArea"
-                                                Background="#F59E0B"
+                                                Background="{StaticResource WarningBrush}"
                                                 IsHitTestVisible="False"
                                                 Opacity="0.1" />
                                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -1889,7 +1863,7 @@
                                         <Grid>
                                             <Canvas
                                                 x:Name="CanvasWindow"
-                                                Background="#3B82F6"
+                                                Background="{StaticResource AuroraCyanBrush}"
                                                 IsHitTestVisible="False"
                                                 Opacity="0.1" />
                                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -1918,8 +1892,8 @@
                                 <!--  2. CAPTURE CONTROLS  -->
                                 <Border
                                     Padding="24"
-                                    Background="#111620"
-                                    BorderBrush="#1A2030"
+                                    Background="{StaticResource SurfaceBrush}"
+                                    BorderBrush="{StaticResource BorderSubtleBrush}"
                                     BorderThickness="1"
                                     CornerRadius="16">
                                     <Grid>
@@ -2038,13 +2012,13 @@
                                                     <TextBlock
                                                         FontSize="10"
                                                         FontWeight="Bold"
-                                                        Foreground="#00D68F"
+                                                        Foreground="{StaticResource SuccessBrush}"
                                                         Text="Cinematic Camera Zoom" />
                                                 </CheckBox>
                                                 <Border
                                                     x:Name="HotkeyBorder"
                                                     Padding="8,4"
-                                                    Background="#2000D9FF"
+                                                    Background="{StaticResource AccentDimBrush}"
                                                     CornerRadius="4"
                                                     Cursor="Hand"
                                                     MouseLeftButtonDown="HotkeyBorder_MouseLeftButtonDown">
@@ -2138,7 +2112,7 @@
                                                             Width="40"
                                                             Height="40"
                                                             Margin="0,0,15,0"
-                                                            Background="#1A2030"
+                                                            Background="{StaticResource SurfaceElevatedBrush}"
                                                             CornerRadius="8">
                                                             <TextBlock
                                                                 HorizontalAlignment="Center"
@@ -2180,7 +2154,7 @@
                                                                 Click="DeleteRecording_Click"
                                                                 Content="🗑"
                                                                 FontSize="12"
-                                                                Foreground="#FF5555"
+                                                                Foreground="{StaticResource DangerBrush}"
                                                                 Style="{StaticResource CasualBtn}" />
                                                         </StackPanel>
                                                     </Grid>
@@ -2314,7 +2288,7 @@
                                         x:Name="SLP_StyleCardMinimal"
                                         Margin="0,0,6,6"
                                         Padding="10"
-                                        Background="#141922"
+                                        Background="{StaticResource SurfaceBrush}"
                                         BorderBrush="{StaticResource NeonBlueBrush}"
                                         BorderThickness="2"
                                         CornerRadius="10"
@@ -2341,8 +2315,8 @@
                                         x:Name="SLP_StyleCardGlow"
                                         Margin="3,0,3,6"
                                         Padding="10"
-                                        Background="#141922"
-                                        BorderBrush="#1A2030"
+                                        Background="{StaticResource SurfaceBrush}"
+                                        BorderBrush="{StaticResource BorderSubtleBrush}"
                                         BorderThickness="1"
                                         CornerRadius="10"
                                         Cursor="Hand"
@@ -2353,7 +2327,7 @@
                                                 HorizontalAlignment="Center"
                                                 FontSize="18"
                                                 FontWeight="Bold"
-                                                Foreground="#00D9FF"
+                                                Foreground="{StaticResource AuroraCyanBrush}"
                                                 Text="00:00" />
                                             <TextBlock
                                                 Margin="0,4,0,0"
@@ -2367,8 +2341,8 @@
                                         x:Name="SLP_StyleCardAnalog"
                                         Margin="6,0,0,6"
                                         Padding="10"
-                                        Background="#141922"
-                                        BorderBrush="#1A2030"
+                                        Background="{StaticResource SurfaceBrush}"
+                                        BorderBrush="{StaticResource BorderSubtleBrush}"
                                         BorderThickness="1"
                                         CornerRadius="10"
                                         Cursor="Hand"
@@ -2393,8 +2367,8 @@
                                         x:Name="SLP_StyleCardDate"
                                         Margin="0,0,6,0"
                                         Padding="10"
-                                        Background="#141922"
-                                        BorderBrush="#1A2030"
+                                        Background="{StaticResource SurfaceBrush}"
+                                        BorderBrush="{StaticResource BorderSubtleBrush}"
                                         BorderThickness="1"
                                         CornerRadius="10"
                                         Cursor="Hand"
@@ -2419,8 +2393,8 @@
                                         x:Name="SLP_StyleCardBlank"
                                         Margin="3,0,3,0"
                                         Padding="10"
-                                        Background="#0A0A0A"
-                                        BorderBrush="#1A2030"
+                                        Background="{StaticResource DeepNavyBrush}"
+                                        BorderBrush="{StaticResource BorderSubtleBrush}"
                                         BorderThickness="1"
                                         CornerRadius="10"
                                         Cursor="Hand"
@@ -2497,7 +2471,7 @@
                                                 Grid.Column="0"
                                                 Margin="0,0,8,0"
                                                 Padding="8,6"
-                                                Background="#0D1117"
+                                                Background="{StaticResource SurfaceElevatedBrush}"
                                                 CornerRadius="6">
                                                 <TextBlock
                                                     x:Name="SLP_CustomBgPathText"
@@ -2553,7 +2527,7 @@
                                                 Grid.Column="0"
                                                 Margin="0,0,8,0"
                                                 Padding="8,6"
-                                                Background="#0D1117"
+                                                Background="{StaticResource SurfaceElevatedBrush}"
                                                 CornerRadius="6">
                                                 <TextBlock
                                                     x:Name="SLP_MusicPathText"
@@ -2700,6 +2674,32 @@
                                     </StackPanel>
                                 </Border>
 
+                                <TextBlock
+                                    Margin="0,0,0,12"
+                                    FontSize="11"
+                                    FontWeight="Bold"
+                                    Foreground="{StaticResource TextMutedBrush}"
+                                    Text="ACCESSIBILITY" />
+                                <Border Margin="0,0,0,20" Style="{StaticResource CardBorder}">
+                                    <StackPanel>
+                                        <TextBlock
+                                            Margin="0,0,0,4"
+                                            FontSize="14"
+                                            FontWeight="Bold"
+                                            Foreground="{StaticResource TextBrush}"
+                                            Text="Visual effects" />
+                                        <TextBlock
+                                            Margin="0,0,0,12"
+                                            FontSize="11"
+                                            Foreground="{StaticResource SubTextBrush}"
+                                            Text="Reduce decorative shadows and motion for a calmer, lighter interface." />
+                                        <CheckBox
+                                            x:Name="ReduceVisualEffectsCheckBox"
+                                            Content="Reduce visual effects"
+                                            Style="{StaticResource ModernCheckBox}" />
+                                    </StackPanel>
+                                </Border>
+
                                 <!--  Save  -->
                                 <StackPanel Orientation="Horizontal">
                                     <Button
@@ -2710,15 +2710,6 @@
                                         Style="{StaticResource PrimaryBtn}" />
                                 </StackPanel>
                             </StackPanel>
-                        </ScrollViewer>
-
-                        <!--  â•â•â• ZEROCONNECT VIEW â•â•â•  -->
-                        <ScrollViewer
-                            x:Name="ZeroContent"
-                            BorderThickness="0"
-                            VerticalScrollBarVisibility="Auto"
-                            Visibility="Collapsed">
-                            <zc:ZeroConnectPage />
                         </ScrollViewer>
 
                     </Grid>
@@ -2733,14 +2724,14 @@
                 HorizontalAlignment="Right"
                 VerticalAlignment="Bottom"
                 Data="M 8,0 L 0,8"
-                Stroke="#2A3040"
+                Stroke="{StaticResource BorderSubtleBrush}"
                 StrokeThickness="1" />
             <Path
                 Margin="0,0,10,10"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Bottom"
                 Data="M 8,0 L 0,8"
-                Stroke="#2A3040"
+                Stroke="{StaticResource BorderSubtleBrush}"
                 StrokeThickness="1" />
         </Grid>
     </Border>

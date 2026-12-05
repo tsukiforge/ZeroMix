@@ -6,22 +6,23 @@
              xmlns:local="clr-namespace:ZeroMix.Wallpapers"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="800"
+             FontFamily="{StaticResource AuroraFontFamily}"
              Loaded="UserControl_Loaded">
 
     <UserControl.Resources>
         <!-- Unified Palette (matches Styles.xaml tokens) -->
-        <Color x:Key="NeonAccentColor">#00A3FF</Color>
-        <Color x:Key="DeepBg">#0A0D13</Color>
-        <Color x:Key="GlassBg">#111620</Color>
+        <Color x:Key="NeonAccentColor">#65D9FF</Color>
+        <Color x:Key="DeepBg">#0B0F19</Color>
+        <Color x:Key="GlassBg">#202B3D</Color>
         <Color x:Key="CardOverlay">#33000000</Color>
         
         <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource NeonAccentColor}"/>
         <SolidColorBrush x:Key="DeepBrush" Color="{StaticResource DeepBg}"/>
         <SolidColorBrush x:Key="GlassBrush" Color="{StaticResource GlassBg}"/>
-        <SolidColorBrush x:Key="SubTextBrush" Color="#7A8494"/>
-        <SolidColorBrush x:Key="TextBrush" Color="#F0F2F5"/>
-        <SolidColorBrush x:Key="BorderBrush" Color="#1E2633"/>
-        <SolidColorBrush x:Key="TextMutedBrush" Color="#4A5468"/>
+        <SolidColorBrush x:Key="SubTextBrush" Color="{StaticResource TextSecondaryColor}"/>
+        <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextPrimaryColor}"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+        <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}"/>
 
         <!-- Custom ScrollBar -->
         <Style TargetType="{x:Type ScrollViewer}">
@@ -69,11 +70,11 @@
 
         <!-- Button Styles -->
         <Style x:Key="SleekBtn" TargetType="Button">
-            <Setter Property="Background" Value="#111620"/>
-            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource GlassBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
             <Setter Property="Padding" Value="20,10"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="#1E2633"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -86,7 +87,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#1A2030"/>
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource SurfaceHoverBrush}"/>
                                 <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -111,17 +112,17 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="chip" Background="Transparent" CornerRadius="18" Padding="16,7" BorderThickness="1" BorderBrush="#1E2633" Margin="0,0,8,0" Cursor="Hand">
+                        <Border x:Name="chip" Background="Transparent" CornerRadius="18" Padding="16,7" BorderThickness="1" BorderBrush="{StaticResource BorderBrush}" Margin="0,0,8,0" Cursor="Hand">
                             <TextBlock x:Name="txt" Text="{TemplateBinding Content}" Foreground="{StaticResource SubTextBrush}" FontSize="12" FontWeight="Medium"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="chip" Property="Background" Value="#1A00A3FF"/>
+                                <Setter TargetName="chip" Property="Background" Value="{StaticResource AccentDimBrush}"/>
                                 <Setter TargetName="chip" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
                                 <Setter TargetName="txt" Property="Foreground" Value="{StaticResource AccentBrush}"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="chip" Property="Background" Value="#0D111A"/>
+                                <Setter TargetName="chip" Property="Background" Value="{StaticResource SurfaceBrush}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -159,17 +160,17 @@
                             </StackPanel>
 
                             <!-- Search Bar -->
-                            <Border Grid.Column="1" Background="#111620" CornerRadius="18" Padding="14,0" Width="220" BorderBrush="#1E2633" BorderThickness="1">
+                            <Border Grid.Column="1" Background="{StaticResource GlassBrush}" CornerRadius="18" Padding="14,0" Width="220" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Foreground="#4A5468" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="12"/>
-                                    <TextBox x:Name="SearchBox" Grid.Column="1" Background="Transparent" BorderThickness="0" Foreground="White" 
+                                    <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="12"/>
+                                    <TextBox x:Name="SearchBox" Grid.Column="1" Background="Transparent" BorderThickness="0" Foreground="{StaticResource TextBrush}"
                                              VerticalAlignment="Center" FontSize="12" CaretBrush="{StaticResource AccentBrush}"
                                              TextChanged="SearchBox_TextChanged"/>
-                                    <TextBlock Text="Search wallpapers..." Grid.Column="1" Foreground="#4A5468" IsHitTestVisible="False" VerticalAlignment="Center" FontSize="12">
+                                    <TextBlock Text="Search wallpapers..." Grid.Column="1" Foreground="{StaticResource TextMutedBrush}" IsHitTestVisible="False" VerticalAlignment="Center" FontSize="12">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
                                                 <Setter Property="Visibility" Value="Collapsed"/>
@@ -198,7 +199,7 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <Grid Margin="8">
-                                <Border x:Name="CardBorder" CornerRadius="14" Background="#111620" BorderBrush="#1E2633" BorderThickness="1" ClipToBounds="True" MouseLeftButtonUp="WallpaperBorder_MouseLeftButtonUp">
+                                <Border x:Name="CardBorder" CornerRadius="14" Background="{StaticResource GlassBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" ClipToBounds="True" MouseLeftButtonUp="WallpaperBorder_MouseLeftButtonUp">
                                     <Border.RenderTransform>
                                         <ScaleTransform ScaleX="1" ScaleY="1" CenterX="120" CenterY="67.5"/>
                                     </Border.RenderTransform>
@@ -219,7 +220,7 @@
                                         </Grid>
 
                                         <!-- Bottom Name Tag -->
-                                        <Border VerticalAlignment="Bottom" Padding="14,10" Background="#CC0D1117">
+                                        <Border VerticalAlignment="Bottom" Padding="14,10" Background="#CC0B0F19">
                                             <TextBlock Text="{Binding Name}" Foreground="White" FontSize="11" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
                                         </Border>
 
@@ -272,7 +273,7 @@
             </ScrollViewer>
 
             <!-- Bottom Action Bar -->
-            <Border Grid.Row="2" Padding="0,20,0,0" Background="Transparent" BorderThickness="0,1,0,0" BorderBrush="#161C28">
+            <Border Grid.Row="2" Padding="0,20,0,0" Background="Transparent" BorderThickness="0,1,0,0" BorderBrush="{StaticResource BorderSubtleBrush}">
                 <Grid>
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock Text="STATUS" Foreground="{StaticResource TextMutedBrush}" FontSize="9" FontWeight="Black" Padding="1"/>

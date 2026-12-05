@@ -1,5 +1,5 @@
 # ZeroMix Release Script
-# Usage: .\Scripts\release-version.ps1 -Version 5.6.0
+# Usage: 
 # Usage: .\Scripts\release-version.ps1 -Version 5.6.0 -DryRun
 
 param(

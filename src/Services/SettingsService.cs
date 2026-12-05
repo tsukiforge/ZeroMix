@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Text.Json;
 
-namespace ZeroMix.Features.ZeroConnect;
+namespace ZeroMix.Services;
 
 public class SettingsModel
 {
@@ -12,7 +12,7 @@ public class SettingsModel
     public bool ShowFeature4 { get; set; } = true;
     public bool ShowFeature5 { get; set; } = true;
     public bool ShowFeature6 { get; set; } = true;
-
+    public bool ReduceVisualEffects { get; set; }
 
     public SettingsModel Clone() => JsonSerializer.Deserialize<SettingsModel>(JsonSerializer.Serialize(this))!;
 }

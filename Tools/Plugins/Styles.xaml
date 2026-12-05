@@ -5,33 +5,31 @@
     <!-- DESIGN TOKENS — ZeroMix Modern Dark Theme      -->
     <!-- ═══════════════════════════════════════════════ -->
 
-    <!-- Primary Accent -->
-    <Color x:Key="NeonBlueColor">#00BFA5</Color>
-    <Color x:Key="AccentDimColor">#004D40</Color>
-    
-    <!-- Backgrounds -->
-    <Color x:Key="DeepNavyColor">#121212</Color>
-    <Color x:Key="GlassColor">#181818</Color>
-    <Color x:Key="SurfaceColor">#202020</Color>
-    <Color x:Key="SurfaceHoverColor">#282828</Color>
-    <Color x:Key="SurfaceElevatedColor">#1C2232</Color>
-    
-    <!-- Borders -->
-    <Color x:Key="BorderColor">#1E2633</Color>
-    <Color x:Key="BorderSubtleColor">#161C28</Color>
-    
-    <!-- Text -->
-    <Color x:Key="TextPrimaryColor">#FFFFFF</Color>
-    <Color x:Key="TextSecondaryColor">#7A8494</Color>
-    <Color x:Key="TextMutedColor">#4A5468</Color>
-    
-    <!-- Semantic -->
-    <Color x:Key="DangerColor">#FF4D4D</Color>
-    <Color x:Key="SuccessColor">#00D68F</Color>
-    <Color x:Key="WarningColor">#FFB347</Color>
+    <!-- Aurora Glass 2.0 tokens -->
+    <Color x:Key="AuroraCyanColor">#65D9FF</Color>
+    <Color x:Key="AuroraVioletColor">#A78BFA</Color>
+    <Color x:Key="DeepNavyColor">#0B0F19</Color>
+    <Color x:Key="GlassColor">#202B3D</Color>
+    <Color x:Key="SurfaceColor">#172131</Color>
+    <Color x:Key="SurfaceHoverColor">#243248</Color>
+    <Color x:Key="SurfaceElevatedColor">#1A2638</Color>
+    <Color x:Key="BorderColor">#324258</Color>
+    <Color x:Key="BorderSubtleColor">#263347</Color>
+    <Color x:Key="TextPrimaryColor">#F4F6FC</Color>
+    <Color x:Key="TextSecondaryColor">#A9B8D0</Color>
+    <Color x:Key="TextMutedColor">#7889A2</Color>
+    <Color x:Key="DangerColor">#FF6B78</Color>
+    <Color x:Key="SuccessColor">#65D6A5</Color>
+    <Color x:Key="WarningColor">#F5C76B</Color>
     <Color x:Key="PinkColor">#FF69B4</Color>
+    <Color x:Key="AccentDimColor">#1C3A50</Color>
+
+    <!-- Legacy key retained for existing feature and plugin views. -->
+    <Color x:Key="NeonBlueColor">#65D9FF</Color>
 
     <!-- Brushes -->
+    <SolidColorBrush x:Key="AuroraCyanBrush" Color="{StaticResource AuroraCyanColor}"/>
+    <SolidColorBrush x:Key="AuroraVioletBrush" Color="{StaticResource AuroraVioletColor}"/>
     <SolidColorBrush x:Key="NeonBlueBrush" Color="{StaticResource NeonBlueColor}"/>
     <SolidColorBrush x:Key="AccentDimBrush" Color="{StaticResource AccentDimColor}"/>
     <SolidColorBrush x:Key="DeepNavyBrush" Color="{StaticResource DeepNavyColor}"/>
@@ -44,14 +42,19 @@
     <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextPrimaryColor}"/>
     <SolidColorBrush x:Key="SubTextBrush" Color="{StaticResource TextSecondaryColor}"/>
     <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}"/>
-    <SolidColorBrush x:Key="NavSelectedBrush" Color="{StaticResource NeonBlueColor}"/>
+    <SolidColorBrush x:Key="NavSelectedBrush" Color="{StaticResource AccentDimColor}"/>
     <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
     <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
 
     <!-- Drop Shadows & Glows -->
-    <DropShadowEffect x:Key="NeonGlow" Color="{StaticResource NeonBlueColor}" BlurRadius="12" ShadowDepth="0" Opacity="0.5"/>
-    <DropShadowEffect x:Key="CardShadow" BlurRadius="16" ShadowDepth="0" Opacity="0.2" Color="Black"/>
-    <DropShadowEffect x:Key="SubtleShadow" BlurRadius="8" ShadowDepth="0" Opacity="0.12" Color="Black"/>
+    <DropShadowEffect x:Key="NeonGlow" Color="{StaticResource AuroraCyanColor}" BlurRadius="10" ShadowDepth="0" Opacity="0.22"/>
+    <DropShadowEffect x:Key="CardShadow" BlurRadius="12" ShadowDepth="0" Opacity="0.16" Color="Black"/>
+    <DropShadowEffect x:Key="SubtleShadow" BlurRadius="6" ShadowDepth="0" Opacity="0.1" Color="Black"/>
+    <DropShadowEffect x:Key="AuroraSurfaceEffect" BlurRadius="6" ShadowDepth="0" Opacity="0.1" Color="Black"/>
+    <DropShadowEffect x:Key="NoSurfaceEffect" BlurRadius="0" ShadowDepth="0" Opacity="0"/>
+
+    <FontFamily x:Key="AuroraFontFamily">Segoe UI Variable, Segoe UI</FontFamily>
 
     <!-- ═══════════════════════════════════════════════ -->
     <!-- COMPONENT STYLES                                -->
@@ -85,6 +88,12 @@
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="border" Property="Background" Value="{StaticResource GlassBrush}"/>
                         </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AuroraCyanBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Opacity" Value="0.5"/>
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -99,7 +108,7 @@
         <Setter Property="CornerRadius" Value="16"/>
         <Setter Property="Padding" Value="20"/>
         <Setter Property="Margin" Value="0,0,0,8"/>
-        <Setter Property="Effect" Value="{StaticResource SubtleShadow}"/>
+        <Setter Property="Effect" Value="{DynamicResource AuroraSurfaceEffect}"/>
     </Style>
 
     <!-- Compact Card Border -->
@@ -110,7 +119,7 @@
         <Setter Property="CornerRadius" Value="12"/>
         <Setter Property="Padding" Value="12,8"/>
         <Setter Property="Margin" Value="0,0,0,8"/>
-        <Setter Property="Effect" Value="{StaticResource SubtleShadow}"/>
+        <Setter Property="Effect" Value="{DynamicResource AuroraSurfaceEffect}"/>
     </Style>
 
     <!-- Casual Button -->
@@ -139,6 +148,12 @@
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="{StaticResource SurfaceHoverBrush}"/>
                 <Setter Property="BorderBrush" Value="{StaticResource NeonBlueBrush}"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource AuroraCyanBrush}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.5"/>
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -169,8 +184,15 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="bg" Property="Background" Value="#1A2030"/>
+                            <Setter TargetName="bg" Property="Background" Value="{StaticResource SurfaceHoverBrush}"/>
                             <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="bg" Property="Background" Value="{StaticResource SurfaceHoverBrush}"/>
+                            <Setter Property="Foreground" Value="{StaticResource AuroraCyanBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="bg" Property="Opacity" Value="0.5"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -212,6 +234,12 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Box" Property="Background" Value="#1E293B"/>
                         </Trigger>
+                        <DataTrigger Binding="{Binding IsKeyboardFocused, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource AuroraCyanBrush}"/>
+                        </DataTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Box" Property="Opacity" Value="0.5"/>
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -220,7 +248,7 @@
 
     <!-- Modern ComboBox -->
     <Style x:Key="ModernComboBox" TargetType="ComboBox">
-        <Setter Property="Background" Value="#141922"/>
+        <Setter Property="Background" Value="{StaticResource DeepNavyBrush}"/>
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
         <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
@@ -271,6 +299,9 @@
                                             <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource NeonBlueBrush}"/>
                                             <Setter TargetName="border" Property="Background" Value="{StaticResource SurfaceHoverBrush}"/>
                                         </Trigger>
+                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AuroraCyanBrush}"/>
+                                        </Trigger>
                                         <Trigger Property="IsChecked" Value="True">
                                             <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource NeonBlueBrush}"/>
                                         </Trigger>
@@ -285,7 +316,7 @@
                                Focusable="False"
                                PopupAnimation="Slide">
                             <Border x:Name="DropDownBorder"
-                                    Background="#111620"
+                                    Background="{StaticResource SurfaceBrush}"
                                     BorderBrush="{StaticResource BorderBrush}"
                                     BorderThickness="1"
                                     CornerRadius="8"
@@ -321,7 +352,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="#1A2030"/>
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource SurfaceHoverBrush}"/>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="border" Property="Background" Value="{StaticResource NeonBlueBrush}"/>

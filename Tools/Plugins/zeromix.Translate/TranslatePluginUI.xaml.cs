@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using ZeroMix.Services;
 
 namespace ZeroMix.Plugins.Translate
 {
@@ -104,17 +105,25 @@ namespace ZeroMix.Plugins.Translate
         private void ToggleButton_Click(object sender, RoutedEventArgs e)
         {
             _isExpanded = !_isExpanded;
+            if (SettingsService.Instance.Model.ReduceVisualEffects || !SystemParameters.ClientAreaAnimation)
+            {
+                SettingsPanel.MaxHeight = _isExpanded ? 1200 : 0;
+                SettingsPanel.Opacity = _isExpanded ? 1 : 0;
+                IconRotation.Angle = _isExpanded ? 180 : 0;
+                return;
+            }
+
             if (_isExpanded)
             {
                 ((Storyboard)Resources["ExpandAnim"]).Begin();
                 IconRotation.BeginAnimation(RotateTransform.AngleProperty,
-                    new DoubleAnimation(0, 180, TimeSpan.FromMilliseconds(250)));
+                    new DoubleAnimation(0, 180, TimeSpan.FromMilliseconds(180)));
             }
             else
             {
                 ((Storyboard)Resources["CollapseAnim"]).Begin();
                 IconRotation.BeginAnimation(RotateTransform.AngleProperty,
-                    new DoubleAnimation(180, 0, TimeSpan.FromMilliseconds(200)));
+                    new DoubleAnimation(180, 0, TimeSpan.FromMilliseconds(160)));
             }
         }
 

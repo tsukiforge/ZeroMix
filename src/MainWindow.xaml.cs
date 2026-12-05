@@ -43,11 +43,11 @@ using Color = System.Drawing.Color;
 namespace ZeroMix
 {
     using ZeroMix.zeromix.CreatePlugins;
-    using ZeroMix.Features.ZeroConnect;
+    using ZeroMix.Services;
 
     public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ZeroMix.Plugins.IZeroMixHost
     {
-        private const string CURRENT_VERSION = "7.7.0";
+        private const string CURRENT_VERSION = "7.8.0";
 
         // Windows API for Taskbar transparency
         [DllImport("user32.dll", SetLastError = true)]
@@ -181,9 +181,19 @@ namespace ZeroMix
             double targetWidth = _isSidebarCollapsed ? 60 : 220;
 
             // Sidebar Width Animation
-            var anim = new DoubleAnimation(targetWidth, TimeSpan.FromSeconds(0.3));
-            anim.EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut };
-            SidebarPane.BeginAnimation(FrameworkElement.WidthProperty, anim);
+            if (SettingsService.Instance.Model.ReduceVisualEffects || !SystemParameters.ClientAreaAnimation)
+            {
+                SidebarPane.BeginAnimation(FrameworkElement.WidthProperty, null);
+                SidebarPane.Width = targetWidth;
+            }
+            else
+            {
+                var anim = new DoubleAnimation(targetWidth, TimeSpan.FromMilliseconds(180))
+                {
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                };
+                SidebarPane.BeginAnimation(FrameworkElement.WidthProperty, anim);
+            }
 
             // Hide/Show Text Labels & Center Icons
             var visibility = _isSidebarCollapsed ? Visibility.Collapsed : Visibility.Visible;
@@ -292,7 +302,11 @@ namespace ZeroMix
             // Subscribe to settings changes to toggle Welcome quick actions
             try
             {
-                SettingsService.Instance.OnChanged += (_, __) => Dispatcher.Invoke(UpdateWelcomeVisibility);
+                SettingsService.Instance.OnChanged += (_, __) => Dispatcher.Invoke(() =>
+                {
+                    UpdateWelcomeVisibility();
+                    ApplyVisualEffectsSetting();
+                });
                 // Apply immediately
                 Dispatcher.BeginInvoke(new Action(() => UpdateWelcomeVisibility()), DispatcherPriority.Loaded);
             }
@@ -308,8 +322,9 @@ namespace ZeroMix
             // baru ter-attach SETELAH animasi fade-in selesai (opacity kembali 1)
             // → momen itulah flash putih muncul.
             // FIX: hapus hack Opacity, dan ganti Background window jadi gelap
-            // (#FF141922 di XAML) sebagai fallback frame sebelum Mica siap.
+            // (#FF0B0F19 di XAML) sebagai fallback frame sebelum Mica siap.
             ApplicationThemeManager.Apply(this);
+            ApplyVisualEffectsSetting();
             StartGameDetection();
             // Tray icon diinisialisasi via XAML (ui:FluentWindow.Tray)
             // InitializeTrayIcon dipanggil di Window_Loaded setelah HWND tersedia
@@ -1270,6 +1285,8 @@ namespace ZeroMix
             if (SettingsCb4 != null) SettingsCb4.IsChecked = m.ShowFeature4;
             if (SettingsCb5 != null) SettingsCb5.IsChecked = m.ShowFeature5;
             if (SettingsCb6 != null) SettingsCb6.IsChecked = m.ShowFeature6;
+            if (ReduceVisualEffectsCheckBox != null)
+                ReduceVisualEffectsCheckBox.IsChecked = m.ReduceVisualEffects;
         }
 
         private void SaveSettingsFromUI()
@@ -1283,9 +1300,46 @@ namespace ZeroMix
                 m.ShowFeature4 = SettingsCb4.IsChecked ?? false;
                 m.ShowFeature5 = SettingsCb5.IsChecked ?? false;
                 m.ShowFeature6 = SettingsCb6.IsChecked ?? false;
+                m.ReduceVisualEffects = ReduceVisualEffectsCheckBox.IsChecked ?? false;
                 SettingsService.Instance.Update(m);
             }
             catch { }
+        }
+
+        private void ApplyVisualEffectsSetting()
+        {
+            bool reduceVisualEffects = SettingsService.Instance.Model.ReduceVisualEffects;
+            string effectKey = reduceVisualEffects
+                ? "NoSurfaceEffect"
+                : "SubtleShadow";
+
+            if (TryFindResource(effectKey) is System.Windows.Media.Effects.Effect effect)
+                System.Windows.Application.Current.Resources["AuroraSurfaceEffect"] = effect;
+
+            bool useMica = !reduceVisualEffects
+                && SystemParameters.ClientAreaAnimation
+                && OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000)
+                && IsSystemTransparencyEnabled();
+            if (OperatingSystem.IsWindowsVersionAtLeast(10, 0))
+                SetWindowBackdrop(useMica);
+        }
+
+        [System.Runtime.Versioning.SupportedOSPlatform("windows7.0")]
+        private void SetWindowBackdrop(bool useMica)
+        {
+            WindowBackdropType = useMica
+                ? Wpf.Ui.Controls.WindowBackdropType.Mica
+                : Wpf.Ui.Controls.WindowBackdropType.None;
+        }
+
+        private static bool IsSystemTransparencyEnabled()
+        {
+            if (!OperatingSystem.IsWindows())
+                return false;
+
+            const string personalizationKey = @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
+            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(personalizationKey);
+            return key?.GetValue("EnableTransparency") is not int enabled || enabled != 0;
         }
 
         // ── Sleep Panel Handlers ─────────────────────────────────────────────
@@ -1339,7 +1393,7 @@ namespace ZeroMix
         private void SLP_SelectStyleCard(AodStyle style)
         {
             var neon = (System.Windows.Media.Brush)FindResource("NeonBlueBrush");
-            var border = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(26, 32, 48));
+            var border = (System.Windows.Media.Brush)FindResource("BorderSubtleBrush");
             var cards = new[] {
                 (SLP_StyleCardMinimal, AodStyle.MinimalClock),
                 (SLP_StyleCardGlow,    AodStyle.DigitalGlow),
@@ -1448,11 +1502,6 @@ namespace ZeroMix
             if (RecorderContent != null) RecorderContent.Visibility = Visibility.Collapsed;
             if (SleepContent != null) SleepContent.Visibility = Visibility.Collapsed;
             if (SettingsContent != null) SettingsContent.Visibility = Visibility.Collapsed;
-            if (ZeroContent != null) ZeroContent.Visibility = Visibility.Collapsed; // Add ZeroConnect
-            // Di dalam HamburgerBtn_Click, setelah baris NavTextAbout
-            if (NavTextZeroConnect != null) NavTextZeroConnect.Visibility = Visibility;
-            if (IconZeroConnect != null) IconZeroConnect.Margin = iconMargin;
-
             if (_performanceTimer != null) _performanceTimer.Stop();
 
             if (HomeButton != null) HomeButton.Background = System.Windows.Media.Brushes.Transparent;
@@ -1461,7 +1510,6 @@ namespace ZeroMix
             if (WallpaperButton != null) WallpaperButton.Background = System.Windows.Media.Brushes.Transparent;
             if (PluginsButton != null) PluginsButton.Background = System.Windows.Media.Brushes.Transparent;
             if (RecorderButton != null) RecorderButton.Background = System.Windows.Media.Brushes.Transparent;
-            if (ZeroConnectButton != null) ZeroConnectButton.Background = System.Windows.Media.Brushes.Transparent;
         }
 
 
@@ -1603,14 +1651,14 @@ namespace ZeroMix
                     {
                         m.BorderBrush = (System.Windows.Media.SolidColorBrush)FindResource("NeonBlueBrush");
                         m.BorderThickness = new Thickness(2);
-                        m.Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(20, 25, 34));
+                        m.Background = (System.Windows.Media.Brush)FindResource("SurfaceBrush");
                         if (c != null) c.Opacity = 0.3;
                     }
                     else
                     {
-                        m.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(26, 32, 48));
+                        m.BorderBrush = (System.Windows.Media.Brush)FindResource("BorderSubtleBrush");
                         m.BorderThickness = new Thickness(1);
-                        m.Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(17, 22, 32));
+                        m.Background = (System.Windows.Media.Brush)FindResource("SurfaceBrush");
                         if (c != null) c.Opacity = 0.1;
                     }
                 }
@@ -1759,17 +1807,6 @@ namespace ZeroMix
             AssistantButton.Background = __navBrush ?? System.Windows.Media.Brushes.Transparent;
         }
 
-
-        
-        private void ZeroConnectButton_Click(object sender, RoutedEventArgs e)
-        {
-            DeactivateAllTabs();
-            ZeroContent.Visibility = Visibility.Visible;
-
-            var navBrush = TryFindResource("NavSelectedBrush") as System.Windows.Media.Brush;
-            ZeroConnectButton.Background = navBrush
-                ?? new SolidColorBrush(System.Windows.Media.Color.FromRgb(20, 25, 34));
-        }
         private void FiveSixEditorButton_Click(object sender, RoutedEventArgs e)
         {
             var editorWin = new ZeroMix.Studio.StudioWindow();

@@ -12,7 +12,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) | [Semantic Ver
 
 ### 🖥️ Virtual Assistant — Migrasi Rendering: WebView2 → Native OpenGL + Cubism Core
 
-- **WebView2 dihapus dari flow Virtual Assistant** — tidak ada lagi proses `msedgewebview2.exe` saat VA dibuka (WebView2 tetap dipakai di bagian lain ZeroMix, mis. ZeroConnect PWA).
+- **WebView2 dihapus dari flow Virtual Assistant** — tidak ada lagi proses `msedgewebview2.exe` saat VA dibuka (WebView2 tetap dipakai di bagian lain ZeroMix).
 - **Renderer native baru**: OpenTK (OpenGL 4.x) + Live2D Cubism Core (`Live2DCubismCore.dll` via P/Invoke, file `src/Native/CubismCoreNative.cs`).
 - **Tidak ada lagi jembatan JS** — semua interaksi (ganti karakter, eye tracking, speak, mic) jadi panggilan method C# langsung.
 - **Per-pixel alpha via layered window** (`WS_EX_LAYERED` + `UpdateLayeredWindow` dari FBO readback) — karakter tetap tembus ke desktop, tanpa flash putih/hitam saat load (window tersembunyi sampai frame pertama sukses, lalu fade-in 300ms).

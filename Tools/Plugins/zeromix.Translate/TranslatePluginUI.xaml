@@ -5,14 +5,11 @@
 
     <UserControl.Resources>
         <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="../Styles.xaml"/>
-            </ResourceDictionary.MergedDictionaries>
             <!-- ComboBox dark theme — full template override agar tidak override sistem ke putih -->
             <Style TargetType="ComboBox">
-                <Setter Property="Foreground" Value="#F0F2F5"/>
-                <Setter Property="Background" Value="#111620"/>
-                <Setter Property="BorderBrush" Value="#1E2633"/>
+                <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+                <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
                 <Setter Property="BorderThickness" Value="1"/>
                 <Setter Property="Padding" Value="10,6"/>
                 <Setter Property="FontSize" Value="12"/>
@@ -23,8 +20,8 @@
                         <ControlTemplate TargetType="ComboBox">
                             <Grid>
                                 <ToggleButton x:Name="ToggleButton"
-                                              Background="#111620"
-                                              BorderBrush="#1E2633"
+                                              Background="{StaticResource SurfaceBrush}"
+                                              BorderBrush="{StaticResource BorderBrush}"
                                               BorderThickness="1"
                                               Focusable="False"
                                               IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
@@ -43,14 +40,14 @@
                                                     </Grid.ColumnDefinitions>
                                                     <ContentPresenter Grid.Column="0"/>
                                                     <Path Grid.Column="1" Data="M 0 0 L 4 4 L 8 0 Z"
-                                                          Fill="#8899AA"
+                                                          Fill="{StaticResource SubTextBrush}"
                                                           HorizontalAlignment="Center"
                                                           VerticalAlignment="Center"/>
                                                 </Grid>
                                             </Border>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="Border" Property="BorderBrush" Value="#00BFA5"/>
+                                                    <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource AuroraCyanBrush}"/>
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
@@ -67,14 +64,14 @@
                                        AllowsTransparency="True" Focusable="False"
                                        PopupAnimation="Slide">
                                     <Border x:Name="DropDown"
-                                            Background="#111620"
-                                            BorderBrush="#1E2633"
+                                            Background="{StaticResource SurfaceBrush}"
+                                            BorderBrush="{StaticResource BorderBrush}"
                                             BorderThickness="1"
                                             CornerRadius="6"
                                             MinWidth="{TemplateBinding ActualWidth}"
                                             MaxHeight="200">
                                         <Border.Effect>
-                                            <DropShadowEffect BlurRadius="10" ShadowDepth="3" Opacity="0.5" Color="Black"/>
+                                            <DropShadowEffect BlurRadius="12" ShadowDepth="0" Opacity="0.18" Color="Black"/>
                                         </Border.Effect>
                                         <ScrollViewer>
                                             <ItemsPresenter/>
@@ -87,8 +84,8 @@
                 </Setter>
             </Style>
             <Style TargetType="ComboBoxItem">
-                <Setter Property="Background" Value="#111620"/>
-                <Setter Property="Foreground" Value="#F0F2F5"/>
+                <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
                 <Setter Property="Padding" Value="10,7"/>
                 <Setter Property="BorderThickness" Value="0"/>
                 <Setter Property="Template">
@@ -101,12 +98,12 @@
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="Bd" Property="Background" Value="#00BFA5"/>
+                                    <Setter TargetName="Bd" Property="Background" Value="{StaticResource AuroraCyanBrush}"/>
                                     <Setter Property="Foreground" Value="#0B0E14"/>
                                 </Trigger>
                                 <Trigger Property="IsSelected" Value="True">
-                                    <Setter TargetName="Bd" Property="Background" Value="#007A6A"/>
-                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                    <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentDimBrush}"/>
+                                    <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -116,22 +113,22 @@
             <Storyboard x:Key="ExpandAnim">
                 <DoubleAnimation Storyboard.TargetName="SettingsPanel"
                                  Storyboard.TargetProperty="MaxHeight"
-                                 From="0" To="1200" Duration="0:0:0.25">
+                                 From="0" To="1200" Duration="0:0:0.18">
                     <DoubleAnimation.EasingFunction><QuadraticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
                 </DoubleAnimation>
                 <DoubleAnimation Storyboard.TargetName="SettingsPanel"
                                  Storyboard.TargetProperty="Opacity"
-                                 From="0" To="1" Duration="0:0:0.25"/>
+                                 From="0" To="1" Duration="0:0:0.18"/>
             </Storyboard>
             <Storyboard x:Key="CollapseAnim">
                 <DoubleAnimation Storyboard.TargetName="SettingsPanel"
                                  Storyboard.TargetProperty="MaxHeight"
-                                 From="1200" To="0" Duration="0:0:0.2">
+                                 From="1200" To="0" Duration="0:0:0.16">
                     <DoubleAnimation.EasingFunction><QuadraticEase EasingMode="EaseIn"/></DoubleAnimation.EasingFunction>
                 </DoubleAnimation>
                 <DoubleAnimation Storyboard.TargetName="SettingsPanel"
                                  Storyboard.TargetProperty="Opacity"
-                                 From="1" To="0" Duration="0:0:0.2"/>
+                                 From="1" To="0" Duration="0:0:0.16"/>
             </Storyboard>
         </ResourceDictionary>
     </UserControl.Resources>
@@ -153,8 +150,8 @@
                 <Border Grid.Column="0" Width="34" Height="34" CornerRadius="10" VerticalAlignment="Center">
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                            <GradientStop Color="#004D40" Offset="0"/>
-                            <GradientStop Color="#00251A" Offset="1"/>
+                            <GradientStop Color="{StaticResource AccentDimColor}" Offset="0"/>
+                            <GradientStop Color="{StaticResource SurfaceElevatedColor}" Offset="1"/>
                         </LinearGradientBrush>
                     </Border.Background>
                     <TextBlock Text="🔄" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -183,7 +180,7 @@
                 <Button x:Name="GearBtn" Grid.Column="4"
                         Width="28" Height="28" ToolTip="Settings"
                         Click="ToggleButton_Click" Cursor="Hand"
-                        Background="#1A1A1A" BorderThickness="1" BorderBrush="#2A2A2A">
+                        Background="{StaticResource SurfaceBrush}" BorderThickness="1" BorderBrush="{StaticResource BorderSubtleBrush}">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Border x:Name="b" Background="{TemplateBinding Background}"
@@ -194,7 +191,7 @@
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="b" Property="Background" Value="#252525"/>
+                                    <Setter TargetName="b" Property="Background" Value="{StaticResource SurfaceHoverBrush}"/>
                                     <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource NeonBlueBrush}"/>
                                 </Trigger>
                             </ControlTemplate.Triggers>
@@ -215,7 +212,7 @@
             <Border x:Name="SettingsPanel" Height="Auto" MaxHeight="0" Opacity="0" ClipToBounds="True">
                 <StackPanel Margin="0,14,0,0">
 
-                    <Border Height="1" Background="#1A2030" Margin="0,0,0,14"/>
+                    <Border Height="1" Background="{StaticResource BorderSubtleBrush}" Margin="0,0,0,14"/>
 
                     <!-- Feature Toggles (2x2 grid) -->
                     <TextBlock Text="FEATURES" Foreground="{StaticResource TextMutedBrush}"
@@ -232,7 +229,7 @@
                         </Grid.RowDefinitions>
 
                         <!-- Keyboard Translate -->
-                        <Border Grid.Row="0" Grid.Column="0" Background="#111620" CornerRadius="8"
+                        <Border Grid.Row="0" Grid.Column="0" Background="{StaticResource SurfaceBrush}" CornerRadius="8"
                                 Padding="10,8" Margin="0,0,5,5"
                                 BorderThickness="1" BorderBrush="{StaticResource BorderSubtleBrush}">
                             <Grid>
@@ -253,7 +250,7 @@
                         </Border>
 
                         <!-- Game Mode -->
-                        <Border Grid.Row="0" Grid.Column="1" Background="#111620" CornerRadius="8"
+                        <Border Grid.Row="0" Grid.Column="1" Background="{StaticResource SurfaceBrush}" CornerRadius="8"
                                 Padding="10,8" Margin="0,0,0,5"
                                 BorderThickness="1" BorderBrush="{StaticResource BorderSubtleBrush}">
                             <Grid>
@@ -274,7 +271,7 @@
                         </Border>
 
                         <!-- Drag Translate Bubble -->
-                        <Border Grid.Row="1" Grid.Column="0" Background="#111620" CornerRadius="8"
+                        <Border Grid.Row="1" Grid.Column="0" Background="{StaticResource SurfaceBrush}" CornerRadius="8"
                                 Padding="10,8" Margin="0,0,5,0"
                                 BorderThickness="1" BorderBrush="{StaticResource BorderSubtleBrush}">
                             <Grid>
@@ -295,7 +292,7 @@
                         </Border>
 
                         <!-- Placeholder slot (OCR removed) -->
-                        <Border Grid.Row="1" Grid.Column="1" Background="#0D1117" CornerRadius="8"
+                        <Border Grid.Row="1" Grid.Column="1" Background="{StaticResource SurfaceElevatedBrush}" CornerRadius="8"
                                 Padding="10,8" Opacity="0.3"
                                 BorderThickness="1" BorderBrush="{StaticResource BorderSubtleBrush}">
                             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
@@ -376,7 +373,7 @@
                     </StackPanel>
 
                     <!-- Live Log -->
-                    <Border Background="#0D1117" CornerRadius="8" Padding="10,8"
+                    <Border Background="{StaticResource SurfaceElevatedBrush}" CornerRadius="8" Padding="10,8"
                             BorderThickness="1" BorderBrush="{StaticResource BorderSubtleBrush}">
                         <StackPanel>
                             <Grid Margin="0,0,0,6">
@@ -389,7 +386,7 @@
                             </Grid>
                             <TextBlock x:Name="LiveLog"
                                        Text="[SYSTEM] Nexus initialized. Standing by...&#x0a;"
-                                       Foreground="#00C878" FontSize="10" FontFamily="Consolas"
+                                       Foreground="{StaticResource SuccessBrush}" FontSize="10" FontFamily="Consolas"
                                        TextWrapping="Wrap" MaxHeight="60"/>
                         </StackPanel>
                     </Border>
